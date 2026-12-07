@@ -1,0 +1,13 @@
+/* CURTAINS + CAKE */
+.dl,.dr{background:linear-gradient(180deg,rgba(0,0,0,.55),transparent 26%,transparent 78%,rgba(0,0,0,.4)),repeating-linear-gradient(90deg,rgba(0,0,0,.4) 0,rgba(255,70,70,.17) 7%,rgba(0,0,0,.36) 14%),var(--vel),var(--dark);transform-origin:var(--o) 0;animation:curtain 1.6s 1.8s cubic-bezier(.65,0,.25,1) forwards}
+.dl{--o:0%}.dr{--o:100%}
+@keyframes curtain{0%{transform:scaleX(1);opacity:1}88%{transform:scaleX(.1);opacity:1}100%{transform:scaleX(.08);opacity:0}}
+.ck{min-height:0;background:var(--bg);padding-block:clamp(70px,11vh,120px)}
+.ck .w{display:flex;flex-direction:column;align-items:center;text-align:center}
+.ck svg{position:relative;width:min(74vw,340px);height:auto;overflow:visible;margin:30px 0 26px;filter:drop-shadow(0 30px 28px rgba(0,0,0,.18))}
+.ck .t{fill:#f3eadc;stroke:var(--accent);stroke-width:1}
+.ck .pr{fill:none;stroke:#fffaf0;stroke-width:5;stroke-linecap:round;stroke-dasharray:0 9;filter:drop-shadow(0 .7px .4px rgba(119,0,0,.5))}
+
+.note{max-width:340px}
+.note .to{display:block;margin-bottom:14px;font:400 clamp(28px,4.6vw,40px)/1.05 var(--serif);font-style:normal;color:var(--accent)}
+.cm small{max-width:84vw;text-align:center;line-height:1.7}

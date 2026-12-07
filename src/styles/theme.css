@@ -1,0 +1,7 @@
+/* RED VELVET */
+:root{--vel:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.38'/%3E%3C/svg%3E")}
+body{--dark:#770000}
+.place,.dl,.dr{background:var(--vel),radial-gradient(110% 80% at 50% 25%,rgba(200,34,34,.38),transparent 70%),var(--dark)}
+.arch{background:var(--vel),radial-gradient(120% 80% at 50% 0%,#a81a1a 0%,#770000 52%,#4a0000 100%);box-shadow:0 40px 80px -40px rgba(119,0,0,.75)}
+.ph{background:linear-gradient(165deg,rgba(119,0,0,.12),rgba(216,160,150,.4))}
+.ph:before{border-color:rgba(119,0,0,.3)}

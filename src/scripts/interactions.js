@@ -1,0 +1,5 @@
+const arch=document.querySelector('.arch'),ap=document.querySelector('.ap'),pl=document.getElementById('place'),gh=document.querySelector('.ghost');
+arch.addEventListener('pointermove',e=>{const r=arch.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;arch.style.setProperty('--ry',(x-.5)*14+'deg');arch.style.setProperty('--rx',(.5-y)*10+'deg');arch.style.setProperty('--mx',x*100+'%');arch.style.setProperty('--my',y*100+'%')});
+arch.addEventListener('pointerleave',()=>{arch.style.setProperty('--rx','0deg');arch.style.setProperty('--ry','0deg')});
+pl.addEventListener('pointermove',e=>{const r=pl.getBoundingClientRect();pl.style.setProperty('--sx',(e.clientX-r.left)+'px');pl.style.setProperty('--sy',(e.clientY-r.top)+'px')});
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const par=()=>{ap.style.transform='translateY('+Math.min(scrollY,innerHeight)*-.1+'px)';gh.style.transform='translateX('+pl.getBoundingClientRect().top/innerHeight*10+'vw)'};addEventListener('scroll',par,{passive:true});par()}
