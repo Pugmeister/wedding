@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
 
-  <!-- Модульные стили — правки в src/styles/ применяются сразу после обновления страницы -->
+  <!-- Правки стилей — в src/styles/, обновление страницы подхватывает сразу -->
   <link rel="stylesheet" href="src/styles/base.css">
   <link rel="stylesheet" href="src/styles/sections.css">
   <link rel="stylesheet" href="src/styles/effects.css">
@@ -24,11 +24,10 @@
 <div class="cv" aria-hidden="true"><div class="dl"></div><div class="dr"></div><div class="cm"><div class="ar"><svg viewBox="0 0 120 190"><path pathLength="1" d="M4 186V64A56 56 0 0 1 116 64V186Z"/></svg><b>ДТ</b></div><i></i><small>Дорогие друзья</small></div></div>
 
 <main id="main">
-  <!-- Блоки подгружаются из src/blocks/ — правки применяются после обновления страницы -->
   <div class="loading" style="padding:40vh 0;text-align:center;color:var(--mute);font:300 18px var(--serif)">Загрузка приглашения…</div>
 </main>
 
-<!-- Модульные скрипты -->
+<!-- Правки логики — в src/scripts/ -->
 <script src="src/scripts/progress.js"></script>
 <script src="src/scripts/reveal.js"></script>
 <script src="src/scripts/interactions.js"></script>
@@ -37,10 +36,14 @@
 
 <script>
   /**
-   * Загрузчик блоков из src/blocks/.
-   * Работает только через локальный сервер (file:// блокирует fetch).
-   * Запуск:  python -m http.server 8080
-   * Затем открыть http://localhost:8080/
+   * Dev-загрузчик: собирает страницу из src/blocks/.
+   * Нужен локальный сервер (file:// блокирует fetch):
+   *   python3 -m http.server 8080
+   *   http://localhost:8080/
+   *
+   * Для показа невесте / GitHub Pages:
+   *   python3 generate.py
+   *   → появится цельный index.html (и out/*.html)
    */
   (async function loadBlocks() {
     const BLOCKS = [
@@ -53,38 +56,36 @@
 
     try {
       const parts = await Promise.all(
-        BLOCKS.map(name =>
-          fetch(`src/blocks/${name}.html`)
-            .then(r => {
-              if (!r.ok) throw new Error(`${name}.html — ${r.status}`);
-              return r.text();
-            })
-        )
+        BLOCKS.map(function (name) {
+          return fetch("src/blocks/" + name + ".html").then(function (r) {
+            if (!r.ok) throw new Error(name + ".html — " + r.status);
+            return r.text();
+          });
+        })
       );
 
-      let html = parts.join("\n\n");
-      html = html
-        .replaceAll("{{GREETING}}", GREETING)
-        .replaceAll("{{NAME}}", NAME);
-
+      var html = parts.join("\n\n");
+      html = html.split("{{GREETING}}").join(GREETING);
+      html = html.split("{{NAME}}").join(NAME);
       main.innerHTML = html;
 
-      // Инициализируем эффекты после появления DOM-блоков
+      if (typeof initProgress === "function") initProgress();
       if (typeof initReveal === "function") initReveal();
       if (typeof initInteractions === "function") initInteractions();
       if (typeof initCountdown === "function") initCountdown();
       if (typeof initCat === "function") initCat();
     } catch (err) {
-      main.innerHTML = `
-      <div style="padding:20vh 24px;max-width:520px;margin:auto;font:400 16px/1.5 var(--sans);color:var(--ink)">
-        <p style="font:300 22px var(--serif);margin-bottom:16px">Не удалось загрузить блоки</p>
-        <p style="color:var(--mute);margin-bottom:20px">${err.message}</p>
-        <p style="color:var(--mute)">Откройте проект через локальный сервер:</p>
-        <pre style="background:var(--bg2);padding:14px 18px;border-radius:8px;overflow:auto;font-size:13px;margin-top:12px">cd wedding-invitation-modularized
-python -m http.server 8080</pre>
-        <p style="color:var(--mute);margin-top:16px">Затем перейдите на <code>http://localhost:8080/</code></p>
-        <p style="color:var(--mute);margin-top:12px">Или запустите <code>python generate.py</code> — он соберёт полноценные файлы в out/.</p>
-      </div>`;
+      var msg = (err && err.message) ? err.message : String(err);
+      main.innerHTML =
+        '<div style="padding:20vh 24px;max-width:560px;margin:auto;font:400 16px/1.5 var(--sans);color:var(--ink)">' +
+        '<p style="font:300 22px var(--serif);margin-bottom:16px">Не удалось загрузить блоки</p>' +
+        '<p style="color:var(--mute);margin-bottom:12px">' + msg + '</p>' +
+        '<p style="color:var(--mute);margin-bottom:8px"><b>Для работы над дизайном</b> откройте через сервер:</p>' +
+        '<pre style="background:var(--bg2);padding:14px 18px;border-radius:8px;overflow:auto;font-size:13px">python3 -m http.server 8080\n# затем http://localhost:8080/</pre>' +
+        '<p style="color:var(--mute);margin-top:20px"><b>Для показа невесте / Pages</b> соберите один файл:</p>' +
+        '<pre style="background:var(--bg2);padding:14px 18px;border-radius:8px;overflow:auto;font-size:13px">python3 generate.py</pre>' +
+        '<p style="color:var(--mute);margin-top:12px">После сборки откройте получившийся index.html — он работает с двойного клика и на GitHub Pages.</p>' +
+        '</div>';
     }
   })();
 </script>
