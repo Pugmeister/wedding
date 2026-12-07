@@ -1,35 +1,227 @@
 <section class="s ck" id="cake">
   <div class="w">
     <div class="eb r">Один день · одна история</div>
-    <svg class="r d1" viewBox="0 40 260 275" role="img" aria-label="Торт с фигурками жениха и невесты">
-      <defs><linearGradient id="sh" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".14"/><stop offset=".35" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".2"/></linearGradient></defs>
+
+    <svg class="r d1" viewBox="0 40 260 275"
+         role="img" aria-label="Свадебный торт с женихом, невестой и гуляющим чёрным котом">
+
+      <defs>
+        <linearGradient id="sh" x1="0" x2="1">
+          <stop offset="0" stop-color="#000" stop-opacity=".14"/>
+          <stop offset=".35" stop-color="#000" stop-opacity="0"/>
+          <stop offset="1" stop-color="#000" stop-opacity=".2"/>
+        </linearGradient>
+
+        <radialGradient id="catFur" cx="35%" cy="25%" r="80%">
+          <stop offset="0" stop-color="#514952"/>
+          <stop offset=".4" stop-color="#211e24"/>
+          <stop offset="1" stop-color="#09090d"/>
+        </radialGradient>
+
+        <radialGradient id="catFace" cx="35%" cy="25%" r="75%">
+          <stop offset="0" stop-color="#514852"/>
+          <stop offset=".6" stop-color="#242027"/>
+          <stop offset="1" stop-color="#100e13"/>
+        </radialGradient>
+
+        <radialGradient id="catEye">
+          <stop offset="0" stop-color="#e6f29a"/>
+          <stop offset=".5" stop-color="#a8bd45"/>
+          <stop offset="1" stop-color="#617526"/>
+        </radialGradient>
+
+        <filter id="catShadow">
+          <feGaussianBlur stdDeviation="2"/>
+        </filter>
+      </defs>
+
+      <!-- CAKE -->
       <ellipse cx="130" cy="299" rx="112" ry="7" fill="rgba(0,0,0,.2)"/>
-      <rect class="t" x="40" y="225" width="180" height="70" rx="5"/><rect x="40" y="225" width="180" height="70" rx="5" fill="url(#sh)"/>
-      <path class="pr" d="M46 226H214"/><path class="pr" d="M46 290H214"/><path class="pr" d="M46 238Q88 268 130 238T214 238"/>
-      <rect class="t" x="65" y="165" width="130" height="60" rx="5"/><rect x="65" y="165" width="130" height="60" rx="5" fill="url(#sh)"/>
-      <path class="pr" d="M70 166H190"/><path class="pr" d="M70 178Q100 200 130 178T190 178"/>
-      <rect class="t" x="92" y="118" width="76" height="47" rx="5"/><rect x="92" y="118" width="76" height="47" rx="5" fill="url(#sh)"/>
+
+      <rect class="t" x="40" y="225" width="180" height="70" rx="5"/>
+      <rect x="40" y="225" width="180" height="70" rx="5" fill="url(#sh)"/>
+      <path class="pr" d="M46 226H214"/>
+      <path class="pr" d="M46 290H214"/>
+      <path class="pr" d="M46 238Q88 268 130 238T214 238"/>
+
+      <rect class="t" x="65" y="165" width="130" height="60" rx="5"/>
+      <rect x="65" y="165" width="130" height="60" rx="5" fill="url(#sh)"/>
+      <path class="pr" d="M70 166H190"/>
+      <path class="pr" d="M70 178Q100 200 130 178T190 178"/>
+
+      <rect class="t" x="92" y="118" width="76" height="47" rx="5"/>
+      <rect x="92" y="118" width="76" height="47" rx="5" fill="url(#sh)"/>
       <path class="pr" d="M97 119H163"/>
-      <g fill="none" stroke="#4d5a30" stroke-width="1.3" stroke-linecap="round"><path d="M76 153q4-9 12-13"/><path d="M85 155q3-8 10-11"/><path d="M184 153q-4-9-12-13"/><path d="M175 155q-3-8-10-11"/><path d="M108 106q3-8 9-10"/><path d="M152 107q-3-8-9-10"/></g>
-      <g fill="#770000"><circle cx="76" cy="159" r="6.5"/><circle cx="85" cy="161" r="6"/><circle cx="184" cy="159" r="6.5"/><circle cx="175" cy="161" r="6"/><circle cx="108" cy="112" r="6"/><circle cx="152" cy="113" r="6"/></g>
-      <g fill="rgba(255,255,255,.55)"><circle cx="74" cy="157" r="1.6"/><circle cx="83" cy="159" r="1.5"/><circle cx="182" cy="157" r="1.6"/><circle cx="173" cy="159" r="1.5"/><circle cx="106" cy="110" r="1.5"/><circle cx="150" cy="111" r="1.5"/></g>
-      <g transform="translate(207 225)" stroke="rgba(255,240,220,.3)" stroke-width=".5">
-        <path d="M9 -2Q21 -1 21 -13Q21 -21 27 -21" fill="none" stroke="#14101a" stroke-width="3.4" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" values="-10 9 -2;14 9 -2;-10 9 -2" keyTimes="0;.5;1" dur="2.6s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .6 1;.4 0 .6 1"/></path>
-        <g fill="#14101a"><ellipse cx="0" cy="-9" rx="9" ry="10"/><ellipse cx="3" cy="-4" rx="9" ry="6.5"/><path d="M-9 -29L-10 -38L-3 -31ZM5 -31L9 -38L9.5 -28Z"/><circle cx="-1" cy="-23" r="7.5"/><ellipse cx="-4" cy="-1" rx="3" ry="2"/><ellipse cx="2" cy="-1" rx="3" ry="2"/></g>
-        <g stroke="none"><g fill="#e7e36b"><ellipse cx="-4.2" cy="-23.5" rx="1.9" ry="2"><animate attributeName="ry" values="2;2;.2;2;2" keyTimes="0;.9;.93;.96;1" dur="5s" repeatCount="indefinite"/></ellipse><ellipse cx="2.2" cy="-23.5" rx="1.9" ry="2"><animate attributeName="ry" values="2;2;.2;2;2" keyTimes="0;.9;.93;.96;1" dur="5s" repeatCount="indefinite"/></ellipse></g><path d="M-2.2 -20.6h2.4l-1.2 1.4z" fill="#d98a8a"/></g>
+
+      <!-- FLOWERS -->
+      <g fill="none" stroke="#4d5a30" stroke-width="1.3" stroke-linecap="round">
+        <path d="M76 153q4-9 12-13"/>
+        <path d="M85 155q3-8 10-11"/>
+        <path d="M184 153q-4-9-12-13"/>
+        <path d="M175 155q-3-8-10-11"/>
+        <path d="M108 106q3-8 9-10"/>
+        <path d="M152 107q-3-8-9-10"/>
       </g>
+
+      <g fill="#770000">
+        <circle cx="76" cy="159" r="6.5"/>
+        <circle cx="85" cy="161" r="6"/>
+        <circle cx="184" cy="159" r="6.5"/>
+        <circle cx="175" cy="161" r="6"/>
+        <circle cx="108" cy="112" r="6"/>
+        <circle cx="152" cy="113" r="6"/>
+      </g>
+
+      <g fill="rgba(255,255,255,.55)">
+        <circle cx="74" cy="157" r="1.6"/>
+        <circle cx="83" cy="159" r="1.5"/>
+        <circle cx="182" cy="157" r="1.6"/>
+        <circle cx="173" cy="159" r="1.5"/>
+        <circle cx="106" cy="110" r="1.5"/>
+        <circle cx="150" cy="111" r="1.5"/>
+      </g>
+
+      <!-- GROOM & BRIDE -->
       <g transform="translate(130 118)">
-        <g>
-          <ellipse cx="3" cy="1" rx="26" ry="3" fill="rgba(0,0,0,.22)"/>
-          <rect x="-14" y="-38" width="10" height="38" rx="3" fill="#2a1114" stroke="rgba(255,255,255,.5)" stroke-width=".6"/>
-          <circle cx="-9" cy="-45" r="5" fill="#2a1114" stroke="rgba(255,255,255,.5)" stroke-width=".6"/>
-          <path d="M11 -38Q7 -35 7 -29L1 0L21 0L15 -29Q15 -35 11 -38Z" fill="#fbf4e8" stroke="#770000" stroke-width=".8"/>
-          <circle cx="11" cy="-45" r="5" fill="#fbf4e8" stroke="#770000" stroke-width=".8"/>
-          <g stroke="#770000" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M13 -32L24 -44"><animateTransform attributeName="transform" type="rotate" values="-18 13 -32;22 13 -32;-18 13 -32" dur="1.1s" repeatCount="indefinite"/></path></g>
-          <g stroke="rgba(255,255,255,.75)" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M-14 -32L-25 -44"><animateTransform attributeName="transform" type="rotate" values="18 -14 -32;-22 -14 -32;18 -14 -32" dur="1.1s" repeatCount="indefinite"/></path></g>
+        <ellipse cx="3" cy="1" rx="26" ry="3" fill="rgba(0,0,0,.22)"/>
+
+        <rect x="-14" y="-38" width="10" height="38" rx="3"
+              fill="#2a1114" stroke="rgba(255,255,255,.5)" stroke-width=".6"/>
+        <circle cx="-9" cy="-45" r="5"
+                fill="#2a1114" stroke="rgba(255,255,255,.5)" stroke-width=".6"/>
+
+        <path d="M11 -38Q7 -35 7 -29L1 0L21 0L15 -29Q15 -35 11 -38Z"
+              fill="#fbf4e8" stroke="#770000" stroke-width=".8"/>
+        <circle cx="11" cy="-45" r="5"
+                fill="#fbf4e8" stroke="#770000" stroke-width=".8"/>
+
+        <g stroke="#770000" stroke-width="2.4" stroke-linecap="round" fill="none">
+          <path d="M13 -32L24 -44">
+            <animateTransform attributeName="transform" type="rotate"
+                              values="-18 13 -32;22 13 -32;-18 13 -32"
+                              dur="1.1s" repeatCount="indefinite"/>
+          </path>
+        </g>
+
+        <g stroke="rgba(255,255,255,.75)" stroke-width="2.4" stroke-linecap="round" fill="none">
+          <path d="M-14 -32L-25 -44">
+            <animateTransform attributeName="transform" type="rotate"
+                              values="18 -14 -32;-22 -14 -32;18 -14 -32"
+                              dur="1.1s" repeatCount="indefinite"/>
+          </path>
+        </g>
+      </g>
+
+      <!-- BLACK CAT -->
+      <g id="wedding-cat">
+        <g id="cat-position">
+          <g class="cat-character">
+
+            <!-- Shadow -->
+            <ellipse cx="0" cy="0" rx="13" ry="2.5"
+                     fill="#000" opacity=".22" filter="url(#catShadow)"/>
+
+            <!-- Tail -->
+            <g class="cat-tail">
+              <path d="M5 -12 Q17 -16 17 -29 Q17 -38 23 -39"
+                    fill="none" stroke="#100e13" stroke-width="5.5"
+                    stroke-linecap="round"/>
+              <path d="M5 -12 Q17 -16 17 -29 Q17 -38 23 -39"
+                    fill="none" stroke="#39333d" stroke-width="1.3"
+                    stroke-linecap="round" opacity=".6"/>
+            </g>
+
+            <!-- Body -->
+            <g class="cat-body">
+              <ellipse cx="0" cy="-11" rx="12" ry="9" fill="url(#catFur)"/>
+              <ellipse cx="-2" cy="-16" rx="8" ry="5"
+                       fill="#514852" opacity=".2"/>
+              <ellipse cx="-8" cy="-10" rx="5" ry="7"
+                       fill="#39333d" opacity=".5"/>
+
+              <!-- Fur details -->
+              <path d="M-10 -15Q-5 -23 2 -19Q10 -20 12 -12
+                       Q8 -8 2 -9Q-5 -7 -10 -15Z"
+                    fill="#211e25"/>
+              <path d="M-7 -18Q-2 -21 3 -18"
+                    stroke="#625966" stroke-width=".7"
+                    fill="none" opacity=".5"/>
+            </g>
+
+            <!-- Legs -->
+            <g class="cat-legs">
+              <g class="cat-leg cat-leg-1">
+                <path d="M-8 -8Q-10 -3 -9 0"
+                      stroke="#17151b" stroke-width="4"
+                      fill="none" stroke-linecap="round"/>
+                <ellipse cx="-9" cy="0" rx="3" ry="1.8" fill="#17151b"/>
+              </g>
+
+              <g class="cat-leg cat-leg-2">
+                <path d="M-3 -8Q-2 -3 -3 0"
+                      stroke="#302a32" stroke-width="3.5"
+                      fill="none" stroke-linecap="round"/>
+                <ellipse cx="-3" cy="0" rx="3" ry="1.8" fill="#302a32"/>
+              </g>
+
+              <g class="cat-leg cat-leg-3">
+                <path d="M5 -9Q7 -4 6 0"
+                      stroke="#17151b" stroke-width="4"
+                      fill="none" stroke-linecap="round"/>
+                <ellipse cx="6" cy="0" rx="3" ry="1.8" fill="#17151b"/>
+              </g>
+
+              <g class="cat-leg cat-leg-4">
+                <path d="M10 -9Q12 -4 11 0"
+                      stroke="#302a32" stroke-width="3.5"
+                      fill="none" stroke-linecap="round"/>
+                <ellipse cx="11" cy="0" rx="3" ry="1.8" fill="#302a32"/>
+              </g>
+            </g>
+
+            <!-- Head -->
+            <g class="cat-head">
+              <path d="M-11 -25L-14 -37Q-15 -40 -11 -37L-4 -31Z"
+                    fill="#19161d" stroke="#09090c" stroke-width=".8"/>
+              <path d="M2 -31L10 -39Q13 -41 12 -36L10 -25Z"
+                    fill="#19161d" stroke="#09090c" stroke-width=".8"/>
+
+              <path d="M-12 -34L-10 -29L-8 -31Z" fill="#70505b"/>
+              <path d="M6 -32L10 -36L9 -29Z" fill="#70505b"/>
+
+              <ellipse cx="-1" cy="-27" rx="12" ry="10"
+                       fill="url(#catFace)"/>
+
+              <ellipse cx="-10" cy="-23" rx="5" ry="4" fill="#302b34"/>
+              <ellipse cx="8" cy="-23" rx="5" ry="4" fill="#302b34"/>
+
+              <!-- Eyes -->
+              <g class="cat-eyes">
+                <ellipse cx="-6" cy="-28" rx="2.7" ry="2.5" fill="url(#catEye)"/>
+                <ellipse cx="4" cy="-28" rx="2.7" ry="2.5" fill="url(#catEye)"/>
+                <ellipse cx="-6" cy="-28" rx=".8" ry="2" fill="#10100c"/>
+                <ellipse cx="4" cy="-28" rx=".8" ry="2" fill="#10100c"/>
+                <circle cx="-6.7" cy="-29" r=".65" fill="white"/>
+                <circle cx="3.3" cy="-29" r=".65" fill="white"/>
+              </g>
+
+              <!-- Muzzle -->
+              <path d="M-2 -22Q0 -24 2 -22Q0 -20 -2 -22Z" fill="#d58e9b"/>
+              <path d="M0 -20Q-1 -18 -3 -19M0 -20Q1 -18 3 -19"
+                    stroke="#a88d91" stroke-width=".55"
+                    fill="none" stroke-linecap="round"/>
+
+              <!-- Whiskers -->
+              <g stroke="#aaa0a8" stroke-width=".45" opacity=".65" fill="none">
+                <path d="M-7 -22L-17 -24M-7 -21L-17 -20"/>
+                <path d="M7 -22L17 -24M7 -21L17 -20"/>
+              </g>
+            </g>
+          </g>
         </g>
       </g>
     </svg>
-    <div class="eb r d2">Даниил & Татьяна · 02.02.2027</div>
+
+    <div class="eb r d2">Даниил & Татьяна · 02.02.2021</div>
   </div>
 </section>

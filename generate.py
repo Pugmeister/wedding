@@ -27,7 +27,7 @@ STYLES = [
     "gallery.css", "theme.css", "responsive.css",
 ]
 SCRIPTS = [
-    "progress.js", "reveal.js", "interactions.js", "countdown.js",
+    "progress.js", "reveal.js", "interactions.js", "countdown.js", "cat.js",
 ]
 
 TR = dict(zip(
