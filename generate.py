@@ -20,7 +20,7 @@ SRC = ROOT / "src"
 
 BLOCKS = [
     "hero", "ticker", "countdown", "story", "program",
-    "place", "wishes", "cake", "contacts",
+    "place", "wishes", "contacts","cake",
 ]
 STYLES = [
     "base.css", "sections.css", "effects.css", "cat.css",
