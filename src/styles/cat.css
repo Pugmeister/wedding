@@ -1,3 +1,4 @@
+
 /* =========================================
    CURTAINS + CAKE LAYOUT
 ========================================= */
@@ -5,21 +6,50 @@
 .dl,
 .dr {
   background:
-    linear-gradient(180deg, rgba(0,0,0,.55), transparent 26%, transparent 78%, rgba(0,0,0,.4)),
-    repeating-linear-gradient(90deg, rgba(0,0,0,.4) 0, rgba(255,70,70,.17) 7%, rgba(0,0,0,.36) 14%),
+    linear-gradient(
+      180deg,
+      rgba(0,0,0,.55),
+      transparent 26%,
+      transparent 78%,
+      rgba(0,0,0,.4)
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(0,0,0,.4) 0,
+      rgba(255,70,70,.17) 7%,
+      rgba(0,0,0,.36) 14%
+    ),
     var(--vel),
     var(--dark);
+
   transform-origin: var(--o) 0;
   animation: curtain 1.6s 1.8s cubic-bezier(.65, 0, .25, 1) forwards;
 }
+
 .dl { --o: 0%; }
 .dr { --o: 100%; }
 
 @keyframes curtain {
-  0%   { transform: scaleX(1); opacity: 1; }
-  88%  { transform: scaleX(.1); opacity: 1; }
-  100% { transform: scaleX(.08); opacity: 0; }
+  0% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+
+  88% {
+    transform: scaleX(.1);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scaleX(.08);
+    opacity: 0;
+  }
 }
+
+
+/* =========================================
+   CAKE SECTION
+========================================= */
 
 .ck {
   min-height: 0;
@@ -34,7 +64,8 @@
   text-align: center;
 }
 
-/* размер торта — без этого SVG раздувается на весь экран */
+/* Размер торта */
+
 .ck svg {
   position: relative;
   display: block;
@@ -46,7 +77,8 @@
   filter: drop-shadow(0 30px 28px rgba(0, 0, 0, .18));
 }
 
-/* крем торта — без fill по умолчанию rect становятся чёрными */
+/* Крем торта */
+
 .ck .t {
   fill: #f3eadc;
   stroke: var(--accent);
@@ -93,52 +125,50 @@
   transform-box: view-box;
 }
 
+/*
+  Для отдельных SVG-частей используем
+  собственные границы вращения.
+*/
+
 .cat-character,
 .cat-body,
 .cat-head,
 .cat-tail,
 .cat-leg,
-.cat-eyes,
-.cat-head > path:nth-of-type(1),
-.cat-head > path:nth-of-type(2) {
-  transform-box: view-box;
+.cat-ear,
+.cat-eyes {
+  transform-box: fill-box;
 }
 
 .cat-character {
-  transform-origin: 0 0;
+  transform-origin: center;
 }
 
 .cat-body {
-  transform-origin: 0 -11px;
+  transform-origin: 50% 65%;
 }
 
 .cat-head {
-  transform-origin: 0 -22px;
+  transform-origin: 50% 85%;
 }
 
 .cat-tail {
-  transform-origin: 5px -12px;
-  animation: cat-tail-idle 2.8s ease-in-out infinite;
+  transform-origin: 12% 85%;
+  animation: cat-tail-idle 3s ease-in-out infinite;
 }
 
 .cat-eyes {
-  transform-origin: 0 -28px;
-  animation: cat-blink 5.4s ease-in-out infinite;
+  transform-origin: 50% 50%;
+  animation: cat-blink 5.2s ease-in-out infinite;
 }
 
-/* Уши — первые два path внутри .cat-head */
-
-.cat-head > path:nth-of-type(1) {
-  transform-origin: -9px -31px;
-}
-
-.cat-head > path:nth-of-type(2) {
-  transform-origin: 7px -31px;
+.cat-ear {
+  transform-origin: 50% 100%;
 }
 
 
 /* =========================================
-   WALKING
+   WALKING — ХОДЬБА
 ========================================= */
 
 #wedding-cat.is-walking .cat-character {
@@ -146,19 +176,23 @@
 }
 
 #wedding-cat.is-walking .cat-body {
-  animation: cat-walk-body .42s ease-in-out infinite;
+  animation: cat-walk-body .84s ease-in-out infinite;
 }
 
-#wedding-cat.is-walking .cat-leg-1,
-#wedding-cat.is-walking .cat-leg-4 {
-  transform-origin: -8px -8px;
+#wedding-cat.is-walking .cat-leg-front-1,
+#wedding-cat.is-walking .cat-leg-back-2 {
+  transform-origin: 50% 0%;
   animation: cat-step-a .42s ease-in-out infinite;
 }
 
-#wedding-cat.is-walking .cat-leg-2,
-#wedding-cat.is-walking .cat-leg-3 {
-  transform-origin: 5px -8px;
+#wedding-cat.is-walking .cat-leg-front-2,
+#wedding-cat.is-walking .cat-leg-back-1 {
+  transform-origin: 50% 0%;
   animation: cat-step-b .42s ease-in-out infinite;
+}
+
+#wedding-cat.is-walking .cat-tail {
+  animation: cat-tail-walk .65s ease-in-out infinite;
 }
 
 @keyframes cat-walk-bob {
@@ -177,53 +211,64 @@
   }
 
   50% {
-    transform: rotate(1.5deg);
+    transform: rotate(1.2deg);
   }
 }
 
 @keyframes cat-step-a {
   0%, 100% {
-    transform: rotate(-13deg);
+    transform: rotate(-17deg);
   }
 
   50% {
-    transform: rotate(13deg);
+    transform: rotate(17deg);
   }
 }
 
 @keyframes cat-step-b {
   0%, 100% {
-    transform: rotate(13deg);
+    transform: rotate(17deg);
   }
 
   50% {
-    transform: rotate(-13deg);
+    transform: rotate(-17deg);
+  }
+}
+
+@keyframes cat-tail-walk {
+  0%, 100% {
+    transform: rotate(-7deg);
+  }
+
+  50% {
+    transform: rotate(13deg);
   }
 }
 
 
 /* =========================================
-   STRETCHING
+   STRETCHING — ПОТЯГИВАНИЕ
 ========================================= */
 
 #wedding-cat.is-stretching .cat-body {
   animation: cat-stretch-body 3.8s ease-in-out both;
 }
 
-#wedding-cat.is-stretching .cat-leg-1,
-#wedding-cat.is-stretching .cat-leg-2 {
-  transform-origin: -5px -8px;
-  animation: cat-stretch-front 3.8s ease-in-out both;
-}
-
-#wedding-cat.is-stretching .cat-leg-3,
-#wedding-cat.is-stretching .cat-leg-4 {
-  transform-origin: 7px -8px;
-  animation: cat-stretch-hind 3.8s ease-in-out both;
-}
-
 #wedding-cat.is-stretching .cat-head {
   animation: cat-stretch-head 3.8s ease-in-out both;
+}
+
+#wedding-cat.is-stretching .cat-leg-front-1 {
+  animation: cat-stretch-front-a 3.8s ease-in-out both;
+}
+
+#wedding-cat.is-stretching .cat-leg-front-2 {
+  animation: cat-stretch-front-b 3.8s ease-in-out both;
+}
+
+#wedding-cat.is-stretching .cat-leg-back-1,
+#wedding-cat.is-stretching .cat-leg-back-2 {
+  animation: cat-stretch-back 3.8s ease-in-out both;
 }
 
 #wedding-cat.is-stretching .cat-tail {
@@ -231,42 +276,52 @@
 }
 
 @keyframes cat-stretch-body {
-  0%, 18%, 100% {
-    transform: scaleY(1) rotate(0);
+  0%, 15%, 100% {
+    transform: translateY(0) scaleY(1) rotate(0);
   }
 
-  38%, 72% {
-    transform: scaleY(.88) rotate(-5deg);
-  }
-}
-
-@keyframes cat-stretch-front {
-  0%, 18%, 100% {
-    transform: rotate(0);
-  }
-
-  38%, 72% {
-    transform: rotate(-22deg) translate(-1px, -1px);
-  }
-}
-
-@keyframes cat-stretch-hind {
-  0%, 18%, 100% {
-    transform: rotate(0);
-  }
-
-  38%, 72% {
-    transform: rotate(9deg);
+  35%, 72% {
+    transform: translateY(1px) scaleY(.84) rotate(-5deg);
   }
 }
 
 @keyframes cat-stretch-head {
-  0%, 18%, 100% {
+  0%, 15%, 100% {
     transform: rotate(0);
   }
 
-  38%, 72% {
-    transform: rotate(9deg);
+  35%, 72% {
+    transform: rotate(12deg) translateY(-1px);
+  }
+}
+
+@keyframes cat-stretch-front-a {
+  0%, 15%, 100% {
+    transform: rotate(0);
+  }
+
+  35%, 72% {
+    transform: rotate(-42deg) translate(-1px, -1px);
+  }
+}
+
+@keyframes cat-stretch-front-b {
+  0%, 15%, 100% {
+    transform: rotate(0);
+  }
+
+  35%, 72% {
+    transform: rotate(-34deg) translate(-1px, -1px);
+  }
+}
+
+@keyframes cat-stretch-back {
+  0%, 15%, 100% {
+    transform: rotate(0);
+  }
+
+  35%, 72% {
+    transform: rotate(12deg);
   }
 }
 
@@ -275,50 +330,78 @@
     transform: rotate(0);
   }
 
-  38%, 72% {
-    transform: rotate(-19deg);
+  35%, 72% {
+    transform: rotate(-22deg);
   }
 }
 
 
 /* =========================================
-   WASHING
+   WASHING — УМЫВАНИЕ
 ========================================= */
 
 #wedding-cat.is-washing .cat-body {
-  animation: cat-sit 1s ease-out both;
+  animation: cat-sit-body 1s ease-out both;
 }
 
-#wedding-cat.is-washing .cat-leg-1 {
-  transform-origin: -8px -8px;
-  animation: cat-wash-paw 2.4s .6s ease-in-out infinite;
+#wedding-cat.is-washing .cat-leg-front-1 {
+  animation: cat-wash-paw 2.3s .6s ease-in-out infinite;
+}
+
+#wedding-cat.is-washing .cat-leg-front-2 {
+  animation: cat-sit-front 1s ease-out both;
+}
+
+#wedding-cat.is-washing .cat-leg-back-1,
+#wedding-cat.is-washing .cat-leg-back-2 {
+  animation: cat-sit-back 1s ease-out both;
 }
 
 #wedding-cat.is-washing .cat-head {
-  animation: cat-wash-head 2.4s .6s ease-in-out infinite;
+  animation: cat-wash-head 2.3s .6s ease-in-out infinite;
 }
 
 #wedding-cat.is-washing .cat-tail {
-  animation: cat-wash-tail 2.5s ease-in-out infinite;
+  animation: cat-wash-tail 2.8s ease-in-out infinite;
 }
 
-@keyframes cat-sit {
+@keyframes cat-sit-body {
   from {
     transform: translateY(0) scaleY(1);
   }
 
   to {
-    transform: translateY(-1.5px) scaleY(.92);
+    transform: translateY(1px) scaleY(.88);
+  }
+}
+
+@keyframes cat-sit-front {
+  from {
+    transform: rotate(0);
+  }
+
+  to {
+    transform: rotate(25deg);
+  }
+}
+
+@keyframes cat-sit-back {
+  from {
+    transform: rotate(0);
+  }
+
+  to {
+    transform: rotate(-35deg);
   }
 }
 
 @keyframes cat-wash-paw {
   0%, 15%, 80%, 100% {
-    transform: rotate(0) scaleY(1);
+    transform: rotate(0);
   }
 
   35%, 60% {
-    transform: rotate(48deg) scaleY(1.12);
+    transform: rotate(145deg);
   }
 }
 
@@ -328,35 +411,39 @@
   }
 
   45%, 70% {
-    transform: rotate(10deg);
+    transform: rotate(9deg);
   }
 }
 
 @keyframes cat-wash-tail {
   0%, 100% {
-    transform: rotate(-5deg);
+    transform: rotate(-7deg);
   }
 
   50% {
-    transform: rotate(12deg);
+    transform: rotate(15deg);
   }
 }
 
 
 /* =========================================
-   CURIOSITY
+   CURIOSITY — ЛЮБОПЫТСТВО
 ========================================= */
 
 #wedding-cat.is-curious .cat-head {
   animation: cat-curious-head 3.2s ease-in-out both;
 }
 
-#wedding-cat.is-curious .cat-head > path:nth-of-type(1) {
+#wedding-cat.is-curious .cat-ear-left {
   animation: cat-ear-left .8s ease-in-out infinite;
 }
 
-#wedding-cat.is-curious .cat-head > path:nth-of-type(2) {
-  animation: cat-ear-right .9s ease-in-out infinite;
+#wedding-cat.is-curious .cat-ear-right {
+  animation: cat-ear-right .95s ease-in-out infinite;
+}
+
+#wedding-cat.is-curious .cat-tail {
+  animation: cat-tail-curious 2s ease-in-out infinite;
 }
 
 @keyframes cat-curious-head {
@@ -365,11 +452,11 @@
   }
 
   20%, 35% {
-    transform: rotate(-13deg);
+    transform: rotate(-14deg);
   }
 
   55%, 70% {
-    transform: rotate(10deg);
+    transform: rotate(11deg);
   }
 
   85% {
@@ -383,7 +470,7 @@
   }
 
   50% {
-    transform: rotate(-10deg);
+    transform: rotate(-13deg);
   }
 }
 
@@ -393,13 +480,104 @@
   }
 
   50% {
-    transform: rotate(8deg);
+    transform: rotate(10deg);
+  }
+}
+
+@keyframes cat-tail-curious {
+  0%, 100% {
+    transform: rotate(-5deg);
+  }
+
+  50% {
+    transform: rotate(16deg);
   }
 }
 
 
 /* =========================================
-   IDLE — TAIL & BLINK
+   RESTING — ОТДЫХ
+========================================= */
+
+#wedding-cat.is-resting .cat-body {
+  animation: cat-rest-body 2.8s ease-in-out infinite;
+}
+
+#wedding-cat.is-resting .cat-head {
+  animation: cat-rest-head 4s ease-in-out infinite;
+}
+
+#wedding-cat.is-resting .cat-leg-front-1,
+#wedding-cat.is-resting .cat-leg-front-2 {
+  animation: cat-rest-front 2.8s ease-in-out infinite;
+}
+
+#wedding-cat.is-resting .cat-leg-back-1,
+#wedding-cat.is-resting .cat-leg-back-2 {
+  animation: cat-rest-back 2.8s ease-in-out infinite;
+}
+
+#wedding-cat.is-resting .cat-tail {
+  animation: cat-rest-tail 3.5s ease-in-out infinite;
+}
+
+@keyframes cat-rest-body {
+  0%, 100% {
+    transform: translateY(0) scaleY(.92);
+  }
+
+  50% {
+    transform: translateY(1px) scaleY(.9);
+  }
+}
+
+@keyframes cat-rest-head {
+  0%, 100% {
+    transform: rotate(0);
+  }
+
+  35% {
+    transform: rotate(-4deg);
+  }
+
+  65% {
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes cat-rest-front {
+  0%, 100% {
+    transform: rotate(20deg);
+  }
+
+  50% {
+    transform: rotate(24deg);
+  }
+}
+
+@keyframes cat-rest-back {
+  0%, 100% {
+    transform: rotate(-35deg);
+  }
+
+  50% {
+    transform: rotate(-39deg);
+  }
+}
+
+@keyframes cat-rest-tail {
+  0%, 100% {
+    transform: rotate(-9deg);
+  }
+
+  50% {
+    transform: rotate(14deg);
+  }
+}
+
+
+/* =========================================
+   IDLE — МОРГАНИЕ
 ========================================= */
 
 @keyframes cat-tail-idle {
