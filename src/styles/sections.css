@@ -66,3 +66,4 @@ h2{font:300 clamp(3.2rem,8vw,7.5rem)/.9 var(--serif);letter-spacing:-.04em;margi
 .cr span{font:italic 300 26px/1 var(--serif);color:var(--accent)}
 .fo{margin-top:clamp(70px,12vh,130px);padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;color:var(--mute);font:500 9px/1.6 var(--sans);letter-spacing:.2em;text-transform:uppercase}
 .fo b{color:var(--accent);font-weight:600}
+.ct .cg + .wc{margin-top:clamp(48px,8vh,88px)}

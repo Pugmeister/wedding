@@ -23,7 +23,7 @@ BLOCKS = [
     "place", "wishes", "cake", "contacts",
 ]
 STYLES = [
-    "base.css", "sections.css", "effects.css",
+    "base.css", "sections.css", "effects.css", "cat.css",
     "gallery.css", "theme.css", "responsive.css",
 ]
 SCRIPTS = [

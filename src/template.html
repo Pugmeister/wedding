@@ -13,10 +13,21 @@
 <body>
 
 <div class="bar" aria-hidden="true"><i id="p"></i></div>
+
+<!-- Предзагрузочный экран: красные шторы -->
 <div class="cv" aria-hidden="true"><div class="dl"></div><div class="dr"></div><div class="cm"><div class="ar"><svg viewBox="0 0 120 190"><path pathLength="1" d="M4 186V64A56 56 0 0 1 116 64V186Z"/></svg><b>ДТ</b></div><i></i><small>{{GREETING}} {{NAME}}</small></div></div>
-<main>
+
+<main id="main">
 {{BLOCKS}}
 </main>
+
 {{SCRIPTS}}
+<script>
+  initProgress();
+  initReveal();
+  initInteractions();
+  initCountdown();
+  initCat();
+</script>
 </body>
 </html>
