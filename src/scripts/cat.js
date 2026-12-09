@@ -1,6 +1,7 @@
+
 /**
- * Wedding Cat
- * Инициализировать после вставки cake.html в DOM.
+ * Анимация свадебного кота.
+ * Вызывать initCat() только после загрузки cake.html в DOM.
  */
 
 function initCat() {
@@ -8,124 +9,117 @@ function initCat() {
   const position = document.querySelector("#cat-position");
 
   if (!cat || !position) return;
-  if (cat.dataset.initialized === "true") return;
 
+  // Не допускаем повторной инициализации
+  if (cat.dataset.initialized === "true") return;
   cat.dataset.initialized = "true";
 
-  const motion = window.matchMedia(
+  const reduceMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
   );
 
-  const centerY = 290;
-  const leftX = 55;
-  const rightX = 205;
-
   const sequence = [
-    { state: "walking", duration: 6500, from: leftX, to: rightX },
+    { state: "walking", duration: 8000 },
+    { state: "curious", duration: 3200 },
     { state: "stretching", duration: 3800 },
+    { state: "running", duration: 3600 },
+    { state: "pouncing", duration: 4200 },
     { state: "washing", duration: 5200 },
-    { state: "curious", duration: 3200 },
-    { state: "resting", duration: 4500 },
-
-    { state: "walking", duration: 6500, from: rightX, to: leftX },
-    { state: "curious", duration: 3200 },
-    { state: "resting", duration: 4500 }
+    { state: "walking", duration: 8000 },
+    { state: "tumbling", duration: 3600 },
+    { state: "hopping", duration: 3400 },
+    { state: "curious", duration: 3200 }
   ];
 
-  const classes = [
+  // состояния, в которых кот идёт по кругу
+  const isMoving = state => state === "walking" || state === "running";
+  const ball = document.querySelector("#cat-ball");
+
+  // Траектория перед тортом
+  const centerX = 130;
+  const centerY = 290;
+  const radiusX = 76;
+  const radiusY = 5;
+
+  const stateClasses = [
     "is-walking",
     "is-stretching",
     "is-washing",
     "is-curious",
-    "is-resting"
+    "is-running",
+    "is-pouncing",
+    "is-tumbling",
+    "is-hopping"
   ];
 
   let phaseIndex = 0;
   let phaseStarted = 0;
-  let frameId = null;
-  let currentX = 130;
-  let running = false;
+  let startAngle = 0;
+  let frameId = 0;
 
   function setState(state) {
-    cat.classList.remove(...classes);
+    cat.classList.remove(...stateClasses);
     cat.classList.add(`is-${state}`);
+    if (ball) ball.classList.toggle("is-batted", state === "pouncing");
   }
 
-  function placeCat(x, direction = 1) {
-    currentX = x;
+  function placeCat(progress) {
+    const angle = startAngle + progress * Math.PI * 2;
+
+    const x = centerX + Math.cos(angle) * radiusX;
+    const y = centerY + Math.sin(angle) * radiusY;
+
+    // Направление движения
+    const direction = -Math.sin(angle);
+    const flip = direction < 0 ? -1 : 1;
 
     position.setAttribute(
       "transform",
-      `translate(${x.toFixed(2)} ${centerY}) scale(${direction} 1)`
+      `translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${flip} 1)`
     );
   }
 
-  function easeInOut(t) {
-    return t * t * (3 - 2 * t);
+  function stopAnimation() {
+    cancelAnimationFrame(frameId);
+
+    cat.classList.remove(...stateClasses);
+
+    position.setAttribute(
+      "transform",
+      `translate(${centerX} ${centerY})`
+    );
   }
 
-  function stop() {
-    running = false;
-
-    if (frameId !== null) {
-      cancelAnimationFrame(frameId);
-      frameId = null;
-    }
-
-    cat.classList.remove(...classes);
-    placeCat(130);
-  }
-
-  function start() {
-    if (running || motion.matches) return;
-
-    running = true;
-    phaseIndex = 0;
-
-    const first = sequence[phaseIndex];
-
-    setState(first.state);
-    placeCat(first.from, 1);
-
-    phaseStarted = performance.now();
-    frameId = requestAnimationFrame(animate);
+  if (reduceMotion.matches) {
+    stopAnimation();
+    return;
   }
 
   function nextPhase(now) {
-    phaseIndex = (phaseIndex + 1) % sequence.length;
+    const current = sequence[phaseIndex];
 
-    const next = sequence[phaseIndex];
-
-    setState(next.state);
-
-    if (next.state === "walking") {
-      const direction = next.to > next.from ? 1 : -1;
-      placeCat(next.from, direction);
+    if (isMoving(current.state)) {
+      startAngle += Math.PI * 2;
     }
 
+    phaseIndex = (phaseIndex + 1) % sequence.length;
     phaseStarted = now;
+
+    setState(sequence[phaseIndex].state);
   }
 
   function animate(now) {
-    if (!running) return;
+    const current = sequence[phaseIndex];
 
-    const phase = sequence[phaseIndex];
     const elapsed = now - phaseStarted;
 
     const progress = Math.min(
-      elapsed / phase.duration,
+      elapsed / current.duration,
       1
     );
 
-    if (phase.state === "walking") {
-      const eased = easeInOut(progress);
-
-      const x =
-        phase.from + (phase.to - phase.from) * eased;
-
-      const direction = phase.to > phase.from ? 1 : -1;
-
-      placeCat(x, direction);
+    if (isMoving(current.state)) {
+      placeCat(progress);
     }
 
     if (progress >= 1) {
@@ -135,17 +129,15 @@ function initCat() {
     frameId = requestAnimationFrame(animate);
   }
 
-  if (motion.matches) {
-    stop();
-  } else {
-    start();
-  }
+  setState(sequence[0].state);
 
-  motion.addEventListener("change", event => {
-    if (event.matches) {
-      stop();
-    } else {
-      start();
-    }
+  phaseStarted = performance.now();
+
+  placeCat(0);
+
+  frameId = requestAnimationFrame(animate);
+
+  reduceMotion.addEventListener?.("change", event => {
+    if (event.matches) stopAnimation();
   });
 }

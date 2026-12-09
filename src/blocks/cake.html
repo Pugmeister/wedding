@@ -25,9 +25,9 @@
         </radialGradient>
 
         <radialGradient id="catEye">
-          <stop offset="0" stop-color="#e6f29a"/>
-          <stop offset=".5" stop-color="#a8bd45"/>
-          <stop offset="1" stop-color="#617526"/>
+          <stop offset="0" stop-color="#f3ef7c"/>
+          <stop offset=".5" stop-color="#bfd13a"/>
+          <stop offset="1" stop-color="#86991f"/>
         </radialGradient>
 
         <filter id="catShadow">
@@ -112,157 +112,126 @@
         </g>
       </g>
 
+      <!-- YARN BALL: клубок, с которым играет кот -->
+      <g id="cat-ball">
+        <ellipse class="cat-ball-shadow" cx="178" cy="291.4" rx="5.2" ry="1.2" fill="rgba(0,0,0,.2)"/>
+        <g class="cat-ball-inner">
+          <circle cx="178" cy="286.6" r="4.6" fill="#770000"/>
+          <path d="M174.5 285.2Q178 283.4 181.4 286.2M173.9 288Q178 285.2 182 288.8M175.6 290.4Q179 288.8 181.2 290.8"
+                stroke="#ffd9d2" stroke-opacity=".55" stroke-width=".6" fill="none" stroke-linecap="round"/>
+        </g>
+      </g>
+
       <!-- BLACK CAT -->
       <g id="wedding-cat">
         <g id="cat-position">
-          <g class="cat-character">
+          <!-- Shadow (вне .cat-character, чтобы оставалась на земле при прыжках) -->
+          <ellipse class="cat-shadow" cx="0" cy="0" rx="13" ry="2.5"
+                   fill="#000" opacity=".22" filter="url(#catShadow)"/>
 
-            <!-- Ground shadow -->
-            <ellipse class="cat-shadow"
-                     cx="0" cy="1" rx="14" ry="2.2"
-                     fill="#000" opacity=".22" filter="url(#catShadow)"/>
+          <g class="cat-character">
 
             <!-- Tail -->
             <g class="cat-tail">
-              <path
-                d="M7 -12
-             C17 -15 20 -22 18 -29
-             C16 -36 21 -40 25 -38"
-                fill="none"
-                stroke="#100e13"
-                stroke-width="5.5"
-                stroke-linecap="round"
-              />
-              <path
-                d="M7 -12
-             C17 -15 20 -22 18 -29
-             C16 -36 21 -40 25 -38"
-                fill="none"
-                stroke="#514852"
-                stroke-width="1.2"
-                stroke-linecap="round"
-                opacity=".55"
-              />
-            </g>
-
-            <!-- Back legs -->
-            <g class="cat-leg cat-leg-back-1">
-              <path d="M7 -9 Q10 -4 9 0"
-                    stroke="#17151b" stroke-width="4"
-                    fill="none" stroke-linecap="round"/>
-              <ellipse cx="9" cy="0" rx="3" ry="1.8" fill="#17151b"/>
-            </g>
-
-            <g class="cat-leg cat-leg-back-2">
-              <path d="M11 -9 Q14 -4 13 0"
-                    stroke="#302a32" stroke-width="3.5"
-                    fill="none" stroke-linecap="round"/>
-              <ellipse cx="13" cy="0" rx="3" ry="1.8" fill="#302a32"/>
+              <path d="M5 -12 Q17 -16 17 -29 Q17 -38 23 -39"
+                    fill="none" stroke="#100e13" stroke-width="5.5"
+                    stroke-linecap="round"/>
+              <path d="M5 -12 Q17 -16 17 -29 Q17 -38 23 -39"
+                    fill="none" stroke="#39333d" stroke-width="1.3"
+                    stroke-linecap="round" opacity=".6"/>
             </g>
 
             <!-- Body -->
             <g class="cat-body">
-              <ellipse cx="0" cy="-11" rx="12.5" ry="9.5"
-                       fill="url(#catFur)"/>
-              <ellipse cx="-2" cy="-16" rx="8" ry="4.5"
+              <ellipse cx="0" cy="-11" rx="12" ry="9" fill="url(#catFur)"/>
+              <ellipse cx="-2" cy="-16" rx="8" ry="5"
                        fill="#514852" opacity=".2"/>
               <ellipse cx="-8" cy="-10" rx="5" ry="7"
-                       fill="#39333d" opacity=".42"/>
+                       fill="#39333d" opacity=".5"/>
 
-              <path
-                d="M-11 -15 Q-6 -23 2 -19
-             Q9 -20 12 -12 Q8 -8 2 -9
-             Q-5 -7 -11 -15Z"
-                fill="#211e25"
-              />
-              <path d="M-7 -18 Q-2 -21 3 -18"
+              <!-- Fur details -->
+              <path d="M-10 -15Q-5 -23 2 -19Q10 -20 12 -12
+                       Q8 -8 2 -9Q-5 -7 -10 -15Z"
+                    fill="#211e25"/>
+              <path d="M-7 -18Q-2 -21 3 -18"
                     stroke="#625966" stroke-width=".7"
                     fill="none" opacity=".5"/>
             </g>
 
-            <!-- Front legs -->
-            <g class="cat-leg cat-leg-front-1">
-              <path d="M-8 -8 Q-10 -4 -9 0"
-                    stroke="#17151b" stroke-width="4"
-                    fill="none" stroke-linecap="round"/>
-              <ellipse cx="-9" cy="0" rx="3" ry="1.8" fill="#17151b"/>
-            </g>
+            <!-- Legs -->
+            <g class="cat-legs">
+              <g class="cat-leg cat-leg-1">
+                <path d="M-8 -8Q-10 -3 -9 0"
+                      stroke="#17151b" stroke-width="4"
+                      fill="none" stroke-linecap="round"/>
+                <ellipse cx="-9" cy="0" rx="3" ry="1.8" fill="#17151b"/>
+              </g>
 
-            <g class="cat-leg cat-leg-front-2">
-              <path d="M-3 -8 Q-2 -4 -3 0"
-                    stroke="#302a32" stroke-width="3.5"
-                    fill="none" stroke-linecap="round"/>
-              <ellipse cx="-3" cy="0" rx="3" ry="1.8" fill="#302a32"/>
+              <g class="cat-leg cat-leg-2">
+                <path d="M-3 -8Q-2 -3 -3 0"
+                      stroke="#302a32" stroke-width="3.5"
+                      fill="none" stroke-linecap="round"/>
+                <ellipse cx="-3" cy="0" rx="3" ry="1.8" fill="#302a32"/>
+              </g>
+
+              <g class="cat-leg cat-leg-3">
+                <path d="M5 -9Q7 -4 6 0"
+                      stroke="#17151b" stroke-width="4"
+                      fill="none" stroke-linecap="round"/>
+                <ellipse cx="6" cy="0" rx="3" ry="1.8" fill="#17151b"/>
+              </g>
+
+              <g class="cat-leg cat-leg-4">
+                <path d="M10 -9Q12 -4 11 0"
+                      stroke="#302a32" stroke-width="3.5"
+                      fill="none" stroke-linecap="round"/>
+                <ellipse cx="11" cy="0" rx="3" ry="1.8" fill="#302a32"/>
+              </g>
             </g>
 
             <!-- Head -->
             <g class="cat-head">
+              <path d="M-11 -25L-14 -37Q-15 -40 -11 -37L-4 -31Z"
+                    fill="#19161d" stroke="#09090c" stroke-width=".8"/>
+              <path d="M2 -31L10 -39Q13 -41 12 -36L10 -25Z"
+                    fill="#19161d" stroke="#09090c" stroke-width=".8"/>
 
-              <!-- Ears -->
-              <g class="cat-ear cat-ear-left">
-                <path d="M-11 -25 L-14 -37 Q-15 -40 -11 -37 L-4 -31Z"
-                      fill="#19161d" stroke="#09090c" stroke-width=".8"/>
-                <path d="M-12 -34 L-10 -29 L-8 -31Z"
-                      fill="#70505b"/>
-              </g>
+              <path d="M-12 -34L-10 -29L-8 -31Z" fill="#70505b"/>
+              <path d="M6 -32L10 -36L9 -29Z" fill="#70505b"/>
 
-              <g class="cat-ear cat-ear-right">
-                <path d="M2 -31 L10 -39 Q13 -41 12 -36 L10 -25Z"
-                      fill="#19161d" stroke="#09090c" stroke-width=".8"/>
-                <path d="M6 -32 L10 -36 L9 -29Z"
-                      fill="#70505b"/>
-              </g>
-
-              <!-- Face -->
               <ellipse cx="-1" cy="-27" rx="12" ry="10"
                        fill="url(#catFace)"/>
 
-              <ellipse cx="-10" cy="-23" rx="5" ry="4"
-                       fill="#302b34"/>
-              <ellipse cx="8" cy="-23" rx="5" ry="4"
-                       fill="#302b34"/>
+              <ellipse cx="-10" cy="-23" rx="5" ry="4" fill="#302b34"/>
+              <ellipse cx="8" cy="-23" rx="5" ry="4" fill="#302b34"/>
 
               <!-- Eyes -->
               <g class="cat-eyes">
-                <ellipse cx="-6" cy="-28" rx="2.7" ry="2.5"
-                         fill="url(#catEye)"/>
-                <ellipse cx="4" cy="-28" rx="2.7" ry="2.5"
-                         fill="url(#catEye)"/>
-
-                <ellipse cx="-6" cy="-28" rx=".8" ry="2"
-                         fill="#10100c"/>
-                <ellipse cx="4" cy="-28" rx=".8" ry="2"
-                         fill="#10100c"/>
-
+                <ellipse cx="-6" cy="-28" rx="2.7" ry="2.5" fill="url(#catEye)"/>
+                <ellipse cx="4" cy="-28" rx="2.7" ry="2.5" fill="url(#catEye)"/>
+                <ellipse class="cat-pupil" cx="-6" cy="-28" rx=".8" ry="2" fill="#10100c"/>
+                <ellipse class="cat-pupil" cx="4" cy="-28" rx=".8" ry="2" fill="#10100c"/>
                 <circle cx="-6.7" cy="-29" r=".65" fill="white"/>
                 <circle cx="3.3" cy="-29" r=".65" fill="white"/>
               </g>
 
               <!-- Muzzle -->
-              <path d="M-2 -22 Q0 -24 2 -22 Q0 -20 -2 -22Z"
-                    fill="#d58e9b"/>
-              <path d="M0 -20 Q-1 -18 -3 -19 M0 -20 Q1 -18 3 -19"
+              <path d="M-2 -22Q0 -24 2 -22Q0 -20 -2 -22Z" fill="#d58e9b"/>
+              <path d="M0 -20Q-1 -18 -3 -19M0 -20Q1 -18 3 -19"
                     stroke="#a88d91" stroke-width=".55"
                     fill="none" stroke-linecap="round"/>
 
               <!-- Whiskers -->
-              <g stroke="#aaa0a8" stroke-width=".45"
-                 opacity=".65" fill="none">
-                <path d="M-7 -22 L-17 -24 M-7 -21 L-17 -20"/>
-                <path d="M7 -22 L17 -24 M7 -21 L17 -20"/>
+              <g stroke="#aaa0a8" stroke-width=".45" opacity=".65" fill="none">
+                <path d="M-7 -22L-17 -24M-7 -21L-17 -20"/>
+                <path d="M7 -22L17 -24M7 -21L17 -20"/>
               </g>
             </g>
-
           </g>
         </g>
       </g>
     </svg>
 
     <div class="eb r d2">Даниил & Татьяна · 02.02.2027</div>
-    <div class="fo r">
-      <span><b>Даниил & Татьяна</b></span>
-      <span>02 февраля 2027 · Краснодар</span>
-      <span>С любовью ждём вас, {{NAME}}</span>
-    </div>
   </div>
 </section>
