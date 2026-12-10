@@ -16,15 +16,13 @@
   --sans:"Manrope","Helvetica Neue",Arial,sans-serif;
   --g:clamp(24px,6vw,96px);
   box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme: light;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a1114;--bg2:#221619;--ink:#efe8de;--mute:#a79a92;--accent:#e2a9a0;--line:rgba(239,232,222,.2);--dark:#2e0f1b}}
-:root[data-theme="dark"]{--bg:#1a1114;--bg2:#221619;--ink:#efe8de;--mute:#a79a92;--accent:#e2a9a0;--line:rgba(239,232,222,.2);--dark:#2e0f1b}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;height:100%;scroll-padding-top:env(safe-area-inset-top,0px);color-scheme:light dark}
+html{scroll-behavior:smooth;height:100%;scroll-padding-top:env(safe-area-inset-top,0px);color-scheme:light}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.5;mix-blend-mode:multiply;
 background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.07'/%3E%3C/svg%3E")}
-@media (prefers-color-scheme:dark){body:after{mix-blend-mode:screen;opacity:.35}}
 .bar{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;height:2px;z-index:40}
 .bar i{display:block;height:100%;width:0;background:var(--accent)}
 .s{min-height:100svh;padding:clamp(72px,11vh,120px) var(--g);display:flex;align-items:center;position:relative;overflow:hidden}
@@ -1158,6 +1156,15 @@ body{--dark:#770000}
 <body>
 
 <audio id="bg-music" src="music.mp3" autoplay loop playsinline preload="auto" style="display:none"></audio>
+<script>
+  (function () {
+    var a = document.getElementById('bg-music');
+    if (!a) return;
+    a.volume = 0.55;
+    var p = a.play();
+    if (p && p.catch) p.catch(function () {});
+  })();
+</script>
 
 <div class="bar" aria-hidden="true"><i id="p"></i></div>
 
@@ -1848,26 +1855,61 @@ function initCat() {
   initCountdown();
   initCat();
 
-  // Фоновая музыка на репите без кнопки
+  // Фоновая музыка на репите без кнопки — агрессивный автозапуск
   (function () {
     var audio = document.getElementById('bg-music');
     if (!audio) return;
     audio.volume = 0.55;
+    audio.loop = true;
+    var started = false;
+    var retries = 0;
+
     function tryPlay() {
+      if (started && !audio.paused) return;
       var p = audio.play();
-      if (p && typeof p.catch === 'function') p.catch(function () {});
+      if (p && typeof p.then === 'function') {
+        p.then(function () { started = true; }).catch(function () {});
+      } else {
+        started = !audio.paused;
+      }
     }
+
+    // Сразу и при готовности файла
     tryPlay();
-    // Разблокировка после первого жеста (браузеры часто блокируют autoplay со звуком)
-    var unlock = function () {
+    audio.addEventListener('loadeddata', tryPlay);
+    audio.addEventListener('canplay', tryPlay);
+    audio.addEventListener('canplaythrough', tryPlay);
+
+    // Повторные попытки первые ~4 секунды (пока открываются шторы)
+    var tick = setInterval(function () {
+      retries++;
       tryPlay();
-      document.removeEventListener('pointerdown', unlock);
-      document.removeEventListener('touchstart', unlock);
-      document.removeEventListener('keydown', unlock);
-    };
-    document.addEventListener('pointerdown', unlock, { once: true });
-    document.addEventListener('touchstart', unlock, { once: true, passive: true });
-    document.addEventListener('keydown', unlock, { once: true });
+      if (started || retries > 20) clearInterval(tick);
+    }, 200);
+
+    // После возврата на вкладку / пробуждения
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden) tryPlay();
+    });
+    window.addEventListener('pageshow', tryPlay);
+    window.addEventListener('focus', tryPlay);
+
+    // Разблокировка после любого жеста (политика браузеров)
+    function unlock() {
+      tryPlay();
+      if (!audio.paused) {
+        document.removeEventListener('pointerdown', unlock);
+        document.removeEventListener('touchstart', unlock);
+        document.removeEventListener('touchend', unlock);
+        document.removeEventListener('keydown', unlock);
+        document.removeEventListener('click', unlock);
+      }
+    }
+    document.addEventListener('pointerdown', unlock, { passive: true });
+    document.addEventListener('touchstart', unlock, { passive: true });
+    document.addEventListener('touchend', unlock, { passive: true });
+    document.addEventListener('keydown', unlock);
+    document.addEventListener('click', unlock);
   })();
 </script>
 </body>

@@ -13,6 +13,15 @@
 <body>
 
 <audio id="bg-music" src="music.mp3" autoplay loop playsinline preload="auto" style="display:none"></audio>
+<script>
+  (function () {
+    var a = document.getElementById('bg-music');
+    if (!a) return;
+    a.volume = 0.55;
+    var p = a.play();
+    if (p && p.catch) p.catch(function () {});
+  })();
+</script>
 
 <div class="bar" aria-hidden="true"><i id="p"></i></div>
 
@@ -31,26 +40,61 @@
   initCountdown();
   initCat();
 
-  // Фоновая музыка на репите без кнопки
+  // Фоновая музыка на репите без кнопки — агрессивный автозапуск
   (function () {
     var audio = document.getElementById('bg-music');
     if (!audio) return;
     audio.volume = 0.55;
+    audio.loop = true;
+    var started = false;
+    var retries = 0;
+
     function tryPlay() {
+      if (started && !audio.paused) return;
       var p = audio.play();
-      if (p && typeof p.catch === 'function') p.catch(function () {});
+      if (p && typeof p.then === 'function') {
+        p.then(function () { started = true; }).catch(function () {});
+      } else {
+        started = !audio.paused;
+      }
     }
+
+    // Сразу и при готовности файла
     tryPlay();
-    // Разблокировка после первого жеста (браузеры часто блокируют autoplay со звуком)
-    var unlock = function () {
+    audio.addEventListener('loadeddata', tryPlay);
+    audio.addEventListener('canplay', tryPlay);
+    audio.addEventListener('canplaythrough', tryPlay);
+
+    // Повторные попытки первые ~4 секунды (пока открываются шторы)
+    var tick = setInterval(function () {
+      retries++;
       tryPlay();
-      document.removeEventListener('pointerdown', unlock);
-      document.removeEventListener('touchstart', unlock);
-      document.removeEventListener('keydown', unlock);
-    };
-    document.addEventListener('pointerdown', unlock, { once: true });
-    document.addEventListener('touchstart', unlock, { once: true, passive: true });
-    document.addEventListener('keydown', unlock, { once: true });
+      if (started || retries > 20) clearInterval(tick);
+    }, 200);
+
+    // После возврата на вкладку / пробуждения
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden) tryPlay();
+    });
+    window.addEventListener('pageshow', tryPlay);
+    window.addEventListener('focus', tryPlay);
+
+    // Разблокировка после любого жеста (политика браузеров)
+    function unlock() {
+      tryPlay();
+      if (!audio.paused) {
+        document.removeEventListener('pointerdown', unlock);
+        document.removeEventListener('touchstart', unlock);
+        document.removeEventListener('touchend', unlock);
+        document.removeEventListener('keydown', unlock);
+        document.removeEventListener('click', unlock);
+      }
+    }
+    document.addEventListener('pointerdown', unlock, { passive: true });
+    document.addEventListener('touchstart', unlock, { passive: true });
+    document.addEventListener('touchend', unlock, { passive: true });
+    document.addEventListener('keydown', unlock);
+    document.addEventListener('click', unlock);
   })();
 </script>
 </body>
