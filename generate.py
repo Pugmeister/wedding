@@ -30,6 +30,14 @@ SCRIPTS = [
     "progress.js", "reveal.js", "interactions.js", "countdown.js", "cat.js",
 ]
 
+# Адрес, по которому будут лежать страницы (для файла links.csv со ссылками).
+BASE_URL = "https://pugmeister.github.io/wedding/out/"
+
+# В блоках пишем [[форма для одного|форма для нескольких]], например:
+#   приглашаем [[тебя|вас]]   →   «тебя» (один гость)  /  «вас» (двое и больше)
+TOKEN = re.compile(r"\[\[([^\[\]|]*)\|([^\[\]|]*)\]\]")
+SINGULAR_GREETINGS = {"дорогой", "дорогая"}
+
 TR = dict(zip(
     "абвгдеёжзийклмнопрстуфхцчшщъыьэюя",
     ["a", "b", "v", "g", "d", "e", "e", "zh", "z", "i", "y", "k",
@@ -63,8 +71,23 @@ def build_template():
     )
 
 
-def personalize(template, greeting, name):
-    return (template
+def is_singular(greeting, form=""):
+    """Один гость (на «ты») или несколько (на «вы»).
+
+    Колонка form в CSV: ты / вы. Если не заполнена — определяется по обращению:
+    «Дорогой» и «Дорогая» — один гость, «Дорогие» — несколько.
+    """
+    form = form.strip().lower()
+    if form in {"ты", "ty", "1"}:
+        return True
+    if form in {"вы", "vy", "2"}:
+        return False
+    return greeting.strip().lower() in SINGULAR_GREETINGS
+
+
+def personalize(template, greeting, name, singular=False):
+    page = TOKEN.sub(lambda m: m.group(1 if singular else 2), template)
+    return (page
             .replace("{{GREETING}}", html.escape(greeting))
             .replace("{{NAME}}", html.escape(name)))
 
@@ -74,7 +97,7 @@ def main():
     template = build_template()
 
     # Общая демонстрационная страница — приглашение для друзей.
-    preview = personalize(template, "Дорогие", "друзья")
+    preview = personalize(template, "Дорогие", "друзья", singular=False)
     (ROOT / "index.html").write_text(preview, encoding="utf-8")
 
     # Сохраняем собранный шаблон с плейсхолдерами для быстрой проверки.
@@ -102,8 +125,13 @@ def main():
     if photos.is_dir():
         shutil.copytree(photos, output / "photos", dirs_exist_ok=True)
 
+    music = ROOT / "music.mp3"
+    if music.is_file():
+        shutil.copy2(music, output / "music.mp3")
+
     used = set()
     count = 0
+    links = []
     for row in csv.DictReader(lines, delimiter=delimiter):
         name = (row.get("name") or "").strip()
         if not name:
@@ -116,10 +144,18 @@ def main():
             filename, suffix = f"{base}-{suffix}", suffix + 1
         used.add(filename)
 
-        page = personalize(template, greeting, name)
+        singular = is_singular(greeting, row.get("form") or "")
+        page = personalize(template, greeting, name, singular)
         (output / f"{filename}.html").write_text(page, encoding="utf-8")
-        print(f"out/{filename}.html  <-  {greeting} {name}")
+        print(f"out/{filename}.html  <-  {greeting} {name}  ({'ты' if singular else 'вы'})")
+        links.append((name, f"{BASE_URL}{filename}.html"))
         count += 1
+
+    # Список ссылок, чтобы удобно разослать приглашения.
+    with (ROOT / "links.csv").open("w", encoding="utf-8-sig", newline="") as f:
+        writer = csv.writer(f, delimiter=";")
+        writer.writerow(["name", "url"])
+        writer.writerows(links)
 
     print(f"Готово: создано {count} именных приглашений в папке out/.")
 

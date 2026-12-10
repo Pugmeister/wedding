@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Дорогой Антоша — приглашение на свадьбу Даниила & Татьяны</title>
+<title>Дорогой Антон — приглашение на свадьбу Даниила & Татьяны</title>
 <meta name="description" content="Свадебное приглашение Даниила и Татьяны — 2 февраля 2027 года.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1157,10 +1157,12 @@ body{--dark:#770000}
 </head>
 <body>
 
+<audio id="bg-music" src="music.mp3" autoplay loop playsinline preload="auto" style="display:none"></audio>
+
 <div class="bar" aria-hidden="true"><i id="p"></i></div>
 
 <!-- Предзагрузочный экран: красные шторы -->
-<div class="cv" aria-hidden="true"><div class="dl"></div><div class="dr"></div><div class="cm"><div class="ar"><svg viewBox="0 0 120 190"><path pathLength="1" d="M4 186V64A56 56 0 0 1 116 64V186Z"/></svg><b>ДТ</b></div><i></i><small>Дорогой Антоша</small></div></div>
+<div class="cv" aria-hidden="true"><div class="dl"></div><div class="dr"></div><div class="cm"><div class="ar"><svg viewBox="0 0 120 190"><path pathLength="1" d="M4 186V64A56 56 0 0 1 116 64V186Z"/></svg><b>ДТ</b></div><i></i><small>Дорогой Антон</small></div></div>
 
 <main id="main">
 <section class="s hero" id="home">
@@ -1170,7 +1172,7 @@ body{--dark:#770000}
       <div class="eb r" style="margin-bottom:clamp(30px,7vh,70px)">Приглашение на свадьбу · 2027</div>
       <h1 class="r d1" aria-label="Даниил & Татьяна"><span class="a">Даниил</span><span class="amp">&</span><span class="b">Татьяна</span></h1>
       <div class="foot r d2">
-        <p class="note"><span class="to">Дорогой Антоша,</span>Мы с радостью приглашаем тебя разделить с нами самый важный день в нашей жизни — нашу свадьбу.</p>
+        <p class="note"><span class="to">Дорогой Антон,</span>Мы с радостью приглашаем тебя разделить с нами самый важный день в нашей жизни — нашу свадьбу.</p>
         <div class="stamp"><b>02.02</b><span>Вторник · 2027 года</span></div>
       </div>
     </div>
@@ -1845,6 +1847,28 @@ function initCat() {
   initInteractions();
   initCountdown();
   initCat();
+
+  // Фоновая музыка на репите без кнопки
+  (function () {
+    var audio = document.getElementById('bg-music');
+    if (!audio) return;
+    audio.volume = 0.55;
+    function tryPlay() {
+      var p = audio.play();
+      if (p && typeof p.catch === 'function') p.catch(function () {});
+    }
+    tryPlay();
+    // Разблокировка после первого жеста (браузеры часто блокируют autoplay со звуком)
+    var unlock = function () {
+      tryPlay();
+      document.removeEventListener('pointerdown', unlock);
+      document.removeEventListener('touchstart', unlock);
+      document.removeEventListener('keydown', unlock);
+    };
+    document.addEventListener('pointerdown', unlock, { once: true });
+    document.addEventListener('touchstart', unlock, { once: true, passive: true });
+    document.addEventListener('keydown', unlock, { once: true });
+  })();
 </script>
 </body>
 </html>

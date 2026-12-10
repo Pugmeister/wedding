@@ -1157,6 +1157,8 @@ body{--dark:#770000}
 </head>
 <body>
 
+<audio id="bg-music" src="music.mp3" autoplay loop playsinline preload="auto" style="display:none"></audio>
+
 <div class="bar" aria-hidden="true"><i id="p"></i></div>
 
 <!-- Предзагрузочный экран: красные шторы -->
@@ -1845,6 +1847,28 @@ function initCat() {
   initInteractions();
   initCountdown();
   initCat();
+
+  // Фоновая музыка на репите без кнопки
+  (function () {
+    var audio = document.getElementById('bg-music');
+    if (!audio) return;
+    audio.volume = 0.55;
+    function tryPlay() {
+      var p = audio.play();
+      if (p && typeof p.catch === 'function') p.catch(function () {});
+    }
+    tryPlay();
+    // Разблокировка после первого жеста (браузеры часто блокируют autoplay со звуком)
+    var unlock = function () {
+      tryPlay();
+      document.removeEventListener('pointerdown', unlock);
+      document.removeEventListener('touchstart', unlock);
+      document.removeEventListener('keydown', unlock);
+    };
+    document.addEventListener('pointerdown', unlock, { once: true });
+    document.addEventListener('touchstart', unlock, { once: true, passive: true });
+    document.addEventListener('keydown', unlock, { once: true });
+  })();
 </script>
 </body>
 </html>

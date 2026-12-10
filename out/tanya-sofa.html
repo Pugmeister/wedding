@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Дорогие Софа и гость — приглашение на свадьбу Даниила & Татьяны</title>
+<title>Дорогая Софа + 1 — приглашение на свадьбу Даниила & Татьяны</title>
 <meta name="description" content="Свадебное приглашение Даниила и Татьяны — 2 февраля 2027 года.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1157,10 +1157,12 @@ body{--dark:#770000}
 </head>
 <body>
 
+<audio id="bg-music" src="music.mp3" autoplay loop playsinline preload="auto" style="display:none"></audio>
+
 <div class="bar" aria-hidden="true"><i id="p"></i></div>
 
 <!-- Предзагрузочный экран: красные шторы -->
-<div class="cv" aria-hidden="true"><div class="dl"></div><div class="dr"></div><div class="cm"><div class="ar"><svg viewBox="0 0 120 190"><path pathLength="1" d="M4 186V64A56 56 0 0 1 116 64V186Z"/></svg><b>ДТ</b></div><i></i><small>Дорогие Софа и гость</small></div></div>
+<div class="cv" aria-hidden="true"><div class="dl"></div><div class="dr"></div><div class="cm"><div class="ar"><svg viewBox="0 0 120 190"><path pathLength="1" d="M4 186V64A56 56 0 0 1 116 64V186Z"/></svg><b>ДТ</b></div><i></i><small>Дорогая Софа + 1</small></div></div>
 
 <main id="main">
 <section class="s hero" id="home">
@@ -1170,7 +1172,7 @@ body{--dark:#770000}
       <div class="eb r" style="margin-bottom:clamp(30px,7vh,70px)">Приглашение на свадьбу · 2027</div>
       <h1 class="r d1" aria-label="Даниил & Татьяна"><span class="a">Даниил</span><span class="amp">&</span><span class="b">Татьяна</span></h1>
       <div class="foot r d2">
-        <p class="note"><span class="to">Дорогие Софа и гость,</span>Мы с радостью приглашаем вас разделить с нами самый важный день в нашей жизни — нашу свадьбу.</p>
+        <p class="note"><span class="to">Дорогая Софа + 1,</span>Мы с радостью приглашаем тебя разделить с нами самый важный день в нашей жизни — нашу свадьбу.</p>
         <div class="stamp"><b>02.02</b><span>Вторник · 2027 года</span></div>
       </div>
     </div>
@@ -1224,7 +1226,7 @@ body{--dark:#770000}
       <div class="num">01 / 05</div>
     </div>
     <div class="pl">
-      <p class="intro r">Два важных момента, с которых начнётся наша семейная история. Будем счастливы провести их вместе с вами.</p>
+      <p class="intro r">Два важных момента, с которых начнётся наша семейная история. Будем счастливы провести их вместе с тобой.</p>
       <div class="r d1">
         <article class="ev"><time>12:30</time><div><h3>Торжественная церемония</h3><p>Начало нашей истории</p></div></article>
         <article class="ev"><time>13:00</time><div><h3>Ресторан · Банкет</h3><p>Празднуем вместе</p></div></article>
@@ -1264,10 +1266,10 @@ body{--dark:#770000}
       <div class="num">03 / 05</div>
     </div>
     <div class="wg">
-      <p class="q r">Ваше присутствие —<br><em>самый дорогой</em><br>подарок для нас.</p>
+      <p class="q r">Твоё присутствие —<br><em>самый дорогой</em><br>подарок для нас.</p>
       <div class="wc r d1">
-        <p>Приходите с хорошим настроением и открытым сердцем. Нам важно разделить этот день именно с вами.</p>
-        <p>Если хотите порадовать нас чем-то ещё — будем благодарны за ваш вклад в наше совместное будущее.</p>
+        <p>Приходи с хорошим настроением и открытым сердцем. Нам важно разделить этот день именно с тобой.</p>
+        <p>Если хочешь порадовать нас чем-то ещё — будем благодарны за твой вклад в наше совместное будущее.</p>
       </div>
     </div>
   </div>
@@ -1845,6 +1847,28 @@ function initCat() {
   initInteractions();
   initCountdown();
   initCat();
+
+  // Фоновая музыка на репите без кнопки
+  (function () {
+    var audio = document.getElementById('bg-music');
+    if (!audio) return;
+    audio.volume = 0.55;
+    function tryPlay() {
+      var p = audio.play();
+      if (p && typeof p.catch === 'function') p.catch(function () {});
+    }
+    tryPlay();
+    // Разблокировка после первого жеста (браузеры часто блокируют autoplay со звуком)
+    var unlock = function () {
+      tryPlay();
+      document.removeEventListener('pointerdown', unlock);
+      document.removeEventListener('touchstart', unlock);
+      document.removeEventListener('keydown', unlock);
+    };
+    document.addEventListener('pointerdown', unlock, { once: true });
+    document.addEventListener('touchstart', unlock, { once: true, passive: true });
+    document.addEventListener('keydown', unlock, { once: true });
+  })();
 </script>
 </body>
 </html>
